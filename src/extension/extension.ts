@@ -136,7 +136,12 @@ export async function activate(context: vscode.ExtensionContext) {
       ),
       // Goto definition for BUILD files
       vscode.languages.registerDefinitionProvider(
-        [{ pattern: "**/BUILD" }, { pattern: "**/BUILD.bazel" }],
+        [
+          { pattern: "**/BUILD" },
+          { pattern: "**/BUILD.bazel" },
+          { pattern: "**/*.bzl" },
+          { pattern: "**/*.bazel" },
+        ],
         new BazelGotoDefinitionProvider(),
       ),
     );
